@@ -76,6 +76,13 @@ function gekko_rutas_web(): array
 
 function gekko_despachar(): void
 {
+    $requestUri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+    $requestPath = explode('?', $requestUri, 2)[0];
+    if ($requestPath !== '/' && preg_match('#/{2,}#', $requestPath) === 1) {
+        gekko_handler_error404();
+        return;
+    }
+
     $segmentos = gekko_obtener_segmentos();
     gekko_poblar_segmentos($segmentos);
 
